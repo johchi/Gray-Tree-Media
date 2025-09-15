@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gray Tree Media - Design Graphique, Web, Impression & Photographie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #7f8c8d;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray-tree: #5a6d7e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            margin-left: 15px;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+        }
+        
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: color 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--accent);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        /* Blog Section */
+        .blog {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 20px;
+        }
+        
+        .blog-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .blog-meta {
+            display: flex;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .blog-meta span {
+            margin-right: 15px;
+        }
+        
+        .read-more {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Order Form */
+        .order-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 50px;
+        }
+        
+        .order-form h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background-color: var(--light);
+            padding: 100px 0;
+            display: none;
+        }
+        
+        .admin-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .admin-tab.active {
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            width: 100%;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+            
+            .btn-whatsapp {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-tree" style="color: var(--accent); font-size: 32px; margin-right: 10px;"></i>
+                    <div>Gray <span>Tree</span> Media</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" id="admin-login">Admin</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Créativité & Innovation</h1>
+                <p>Gray Tree Media allie expertise technique et vision artistique pour transformer vos idées en réalités visuelles percutantes.</p>
+                <div>
+                    <a href="#contact" class="btn">Discutons de votre projet</a>
+                    <a href="#order" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Commander via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services</h2>
+                <p>Une offre complète pour répondre à tous vos besoins en communication visuelle</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>Design Graphique</h3>
+                    <p>Logos, identité visuelle, brochures, affiches et supports marketing qui renforcent votre image de marque.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Web Design</h3>
+                    <p>Sites web responsives, interfaces utilisateur intuitives et expériences digitales engageantes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-print"></i></div>
+                    <h3>Impression</h3>
+                    <p>Services d'impression de qualité pour tous vos supports: cartes de visite, flyers, catalogues et plus.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Photographie</h3>
+                    <p>Photographie professionnelle: produits, portraits, événements et images corporate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Portfolio</h2>
+                <p>Découvrez une sélection de nos réalisations récentes</p>
+            </div>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="graphic">Design Graphique</button>
+                <button class="filter-btn" data-filter="web">Web Design</button>
+                <button class="filter-btn" data-filter="print">Impression</button>
+                <button class="filter-btn" data-filter="photo">Photographie</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="graphic">
+                    <img src="https://images.unsplash.com/photo-1607177661072-5278e7acc644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Projet design graphique">
+                    <div class="portfolio-overlay">
+                        <h3>Identité visuelle</h3>
+                        <p>Logo et charte graphique pour restaurant</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Projet web design">
+                    <div class="portfolio-overlay">
+                        <h3>Site E-commerce</h3>
+                        <p>Plateforme de vente en ligne responsive</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="print">
+                    <img src="https://images.unsplash.com/photo-1544931170-3ca13300c9b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Projet impression">
+                    <div class="portfolio-overlay">
+                        <h3>Brochure Corporate</h3>
+                        <p>Support imprimé pour entreprise</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="photo">
+                    <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Projet photographie">
+                    <div class="portfolio-overlay">
+                        <h3>Photographie de produit</h3>
+                        <p>Session photo pour ligne cosmétique</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="graphic">
+                    <img src="https://images.unsplash.com/photo-1584824486539-53bb4646bdbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Projet design graphique">
+                    <div class="portfolio-overlay">
+                        <h3>Affiche Événementielle</h3>
+                        <p>Design pour festival culturel</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Projet web design">
+                    <div class="portfolio-overlay">
+                        <h3>Application Mobile</h3>
+                        <p>UI/UX design pour application fitness</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Blog</h2>
+                <p>Conseils, actualités et inspirations du monde du design</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Article de blog">
+                    </div>
+                    <div class="blog-content">
+                        <h3>Les tendances graphiques de 2023</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 12 Juin 2023</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <p>Découvrez les tendances graphiques qui marqueront cette année 2023 et comment les intégrer dans vos projets.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Article de blog">
+                    </div>
+                    <div class="blog-content">
+                        <h3>Comment choisir les bonnes couleurs pour votre marque</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 5 Juin 2023</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <p>Le choix des couleurs est crucial pour l'identité de marque. Voici nos conseils pour faire le bon choix.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Article de blog">
+                    </div>
+                    <div class="blog-content">
+                        <h3>Photographie d'entreprise : pourquoi investir ?</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 28 Mai 2023</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <p>La photographie professionnelle peut transformer votre communication d'entreprise. Découvrez pourquoi.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-nous</h2>
+                <p>Prêt à donner vie à votre projet? Parlons-en!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Nos coordonnées</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                        <p><i class="fas fa-envelope"></i> contact@graytreemedia.fr</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Avenue de la Création, Paris</p>
+                    </div>
+                    <h3>Heures d'ouverture</h3>
+                    <p><i class="far fa-clock"></i> Lun - Ven: 9h - 18h</p>
+                    <p><i class="far fa-clock"></i> Sam: 10h - 16h</p>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Votre nom" required>
+                        <input type="email" placeholder="Votre email" required>
+                        <input type="text" placeholder="Sujet">
+                        <textarea placeholder="Votre message" required></textarea>
+                        <button type="submit" class="btn">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Form -->
+            <div class="order-form" id="order">
+                <h3>Passer une commande via WhatsApp</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="serviceType">Type de service</label>
+                        <select id="serviceType" required>
+                            <option value="">Sélectionnez un service</option>
+                            <option value="Design Graphique">Design Graphique</option>
+                            <option value="Web Design">Web Design</option>
+                            <option value="Impression">Impression</option>
+                            <option value="Photographie">Photographie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderDetails">Détails de votre commande</label>
+                        <textarea id="orderDetails" placeholder="Décrivez votre projet en détails..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Votre nom</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">Votre numéro de téléphone</label>
+                        <input type="tel" id="clientPhone" required>
+                    </div>
+                    <button type="submit" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Envoyer la commande via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="container">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h2>Espace Administrateur</h2>
+                    <button id="adminLogout" class="btn">Déconnexion</button>
+                </div>
+                <div class="admin-tabs">
+                    <div class="admin-tab active" data-tab="posts">Articles de Blog</div>
+                    <div class="admin-tab" data-tab="portfolio">Portfolio</div>
+                    <div class="admin-tab" data-tab="settings">Paramètres</div>
+                </div>
+                <div class="admin-content active" id="postsContent">
+                    <h3>Gérer les articles de blog</h3>
+                    <button class="btn" style="margin-bottom: 20px;">Ajouter un nouvel article</button>
+                    <div class="form-group">
+                        <label for="postTitle">Titre de l'article</label>
+                        <input type="text" id="postTitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">Contenu</label>
+                        <textarea id="postContent" rows="10"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="postImage">Image</label>
+                        <input type="file" id="postImage">
+                    </div>
+                    <button class="btn">Enregistrer</button>
+                </div>
+                <div class="admin-content" id="portfolioContent">
+                    <h3>Gérer le portfolio</h3>
+                    <button class="btn" style="margin-bottom: 20px;">Ajouter un nouveau projet</button>
+                    <div class="form-group">
+                        <label for="projectTitle">Titre du projet</label>
+                        <input type="text" id="projectTitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectCategory">Catégorie</label>
+                        <select id="projectCategory">
+                            <option value="graphic">Design Graphique</option>
+                            <option value="web">Web Design</option>
+                            <option value="print">Impression</option>
+                            <option value="photo">Photographie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectImage">Image</label>
+                        <input type="file" id="projectImage">
+                    </div>
+                    <button class="btn">Enregistrer</button>
+                </div>
+                <div class="admin-content" id="settingsContent">
+                    <h3>Paramètres du site</h3>
+                    <div class="form-group">
+                        <label for="siteTitle">Titre du site</label>
+                        <input type="text" id="siteTitle" value="Gray Tree Media">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminEmail">Email administrateur</label>
+                        <input type="email" id="adminEmail" value="admin@graytreemedia.fr">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsappNumber">Numéro WhatsApp</label>
+                        <input type="tel" id="whatsappNumber" value="+33123456789">
+                    </div>
+                    <button class="btn">Enregistrer les paramètres</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-tree" style="color: var(--accent); font-size: 32px; margin-right: 10px;"></i>
+                    <div>Gray <span>Tree</span> Media</div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-behance"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 Gray Tree Media. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Filtrage du portfolio
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Retirer la classe active de tous les boutons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Ajouter la classe active au bouton cliqué
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Navigation smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Admin login
+        document.getElementById('admin-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            const password = prompt('Veuillez entrer le mot de passe administrateur:');
+            if (password === 'admin123') { // Mot de passe simple pour la démo
+                document.getElementById('adminPanel').style.display = 'block';
+                window.scrollTo({
+                    top: document.getElementById('adminPanel').offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            } else {
+                alert('Mot de passe incorrect');
+            }
+        });
+
+        // Admin logout
+        document.getElementById('adminLogout').addEventListener('click', function() {
+            document.getElementById('adminPanel').style.display = 'none';
+        });
+
+        // Admin tabs
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const adminContents = document.querySelectorAll('.admin-content');
+        
+        adminTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                adminTabs.forEach(t => t.classList.remove('active'));
+                adminContents.forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tabId + 'Content').classList.add('active');
+            });
+        });
+
+        // Order form WhatsApp integration
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const serviceType = document.getElementById('serviceType').value;
+            const orderDetails = document.getElementById('orderDetails').value;
+            const clientName = document.getElementById('clientName').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            
+            const whatsappMessage = `Bonjour, je souhaite commander un service: ${serviceType}%0ANom: ${clientName}%0ATéléphone: ${clientPhone}%0ADétails: ${orderDetails}`;
+            const whatsappUrl = `https://wa.me/33123456789?text=${whatsappMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Votre message a été envoyé avec succès! Nous vous répondrons très rapidement.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
